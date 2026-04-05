@@ -74,6 +74,17 @@ class PermissionSeeder extends Seeder
             ['id' => 31, 'name' => 'customer_data.edit'],
             ['id' => 32, 'name' => 'customer_data.delete'],
 
+            //transactions
+            ['id' => 33, 'name' => 'transaction.show'],
+            ['id' => 34, 'name' => 'transaction.view'],
+            ['id' => 35, 'name' => 'transaction.create'],
+            ['id' => 36, 'name' => 'transaction.edit'],
+            ['id' => 37, 'name' => 'transaction.delete'],
+            ['id' => 38, 'name' => 'transaction.timeline.view'],
+            ['id' => 39, 'name' => 'transaction.attempt.view'],
+            ['id' => 40, 'name' => 'transaction.manual_action.view'],
+            ['id' => 41, 'name' => 'transaction.manual_action.respond'],
+
         ];
         foreach ($permissions as $permission) {
             // Permission::create(['name' => $permission]);

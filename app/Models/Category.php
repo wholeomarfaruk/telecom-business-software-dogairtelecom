@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class Category extends Model
 {
     protected $table = 'categories';
+
     protected $fillable = ['name', 'slug', 'description', 'is_active', 'balance', 'is_balancable', 'logo'];
 
  
@@ -20,6 +21,11 @@ class Category extends Model
         return $this->belongsToMany(ServiceType::class, 'category_service_types')
             
             ->withTimestamps(); // If your pivot has created_at/updated_at
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
     }
 
     protected $casts = [

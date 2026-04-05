@@ -24,6 +24,12 @@ class AssignPermissionSeeder extends Seeder
                 'view customer data',
                 'view sim cards',
                 'view sim services',
+                'transaction.show',
+                'transaction.view',
+                'transaction.timeline.view',
+                'transaction.attempt.view',
+                'transaction.manual_action.view',
+                'transaction.manual_action.respond',
             ])->get());
 
 

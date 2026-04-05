@@ -60,11 +60,11 @@
                 :class="$store.sidebar.full ? 'overflow-y-scroll' : ''">
 
                 <!-- Quick Action -->
-                {{-- <div class="mt-4 mb-1">
+                 <div class="mt-4 mb-1">
                      <h2 class="text-gray-500 text-md font-semibold" :class="{ 'hidden': !$store.sidebar.full }"
                         x-transition>Quick Action</h2>
                 </div>
-                <a href="#" x-data="tooltip" x-on:mouseover="show = true"
+                <a href="{{ route('admin.pos') }}" x-data="tooltip" x-on:mouseover="show = true"
                     x-on:mouseleave="show = false" @click="$store.sidebar.active = 'pos' "
                     class="relative flex items-center hover:text-gray-200 hover:bg-gray-800 space-x-2 rounded-md p-2 cursor-pointer justify-start text-gray-400 mb-6
                     {{ Route::currentRouteName() == 'admin.pos' ? 'text-gray-200 bg-gray-800' : '' }}">
@@ -78,8 +78,8 @@
                     <h1 x-cloak
                         x-bind:class="!$store.sidebar.full && show ? visibleClass : '' || !$store.sidebar.full && !show ?
                             'sm:hidden' : ''">
-                        Dashboard</h1>
-                </a> --}}
+                        Sales Point</h1>
+                </a> 
                 <!-- General  -->
                 <div class="mt-4 mb-1">
                     <h2 class="text-gray-500 text-md font-semibold" :class="{ 'hidden': !$store.sidebar.full }"
@@ -304,6 +304,22 @@
                         x-bind:class="!$store.sidebar.full && show ? visibleClass : '' || !$store.sidebar.full ? 'sm:hidden' : ''">
                         Services</h1>
                 </a>
+
+                @if (auth()->user()?->can('transaction.view') || auth()->user()?->hasRole('superadmin') || auth()->user()?->hasRole('admin'))
+                    <a href="{{ route('admin.transactions') }}" x-data="tooltip" x-on:mouseover="show = true"
+                        x-on:mouseleave="show = false"
+                        class="relative flex items-center hover:text-gray-200 hover:bg-gray-800 space-x-2 rounded-md p-2 cursor-pointer justify-start text-gray-400
+                        {{ Route::currentRouteName() == 'admin.transactions' ? 'text-gray-200 bg-gray-800' : '' }}">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                            stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M3.75 5.25h16.5m-16.5 6h16.5m-16.5 6h10.5" />
+                        </svg>
+                        <h1 x-cloak
+                            x-bind:class="!$store.sidebar.full && show ? visibleClass : '' || !$store.sidebar.full ? 'sm:hidden' : ''">
+                            Transactions</h1>
+                    </a>
+                @endif
 
                 <a href="{{ route('admin.sim-cards') }}" x-data="tooltip" x-on:mouseover="show = true"
                     x-on:mouseleave="show = false"

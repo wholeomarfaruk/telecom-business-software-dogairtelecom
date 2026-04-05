@@ -206,4 +206,24 @@ class Device extends Authenticatable
         $this->is_online = false;
         $this->save();
     }
+
+    public function simCards()
+    {
+        return $this->hasMany(SimCard::class);
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function transactionAttempts()
+    {
+        return $this->hasMany(TransactionAttempt::class);
+    }
+
+    public function communications()
+    {
+        return $this->hasMany(DeviceCommunication::class);
+    }
 }

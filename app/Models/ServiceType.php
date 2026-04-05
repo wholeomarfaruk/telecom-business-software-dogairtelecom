@@ -35,4 +35,9 @@ class ServiceType extends Model
     {
         return $this->hasMany(CustomerData::class);
     }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
 }

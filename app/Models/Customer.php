@@ -40,6 +40,16 @@ class Customer extends Model
         return $this->hasMany(CustomerData::class);
     }
 
+    public function sentTransactions()
+    {
+        return $this->hasMany(Transaction::class, 'sender_customer_id');
+    }
+
+    public function receivedTransactions()
+    {
+        return $this->hasMany(Transaction::class, 'receiver_customer_id');
+    }
+
     /**
      * Accessors & Mutators
      */

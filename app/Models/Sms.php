@@ -41,7 +41,7 @@ class Sms extends Model
     // Relationships
     public function transaction()
     {
-        return $this->belongsTo(Transaction::class); // Uncomment when Transaction model exists
+        return $this->belongsTo(Transaction::class);
     }
 
     public function device()
@@ -57,5 +57,15 @@ class Sms extends Model
     public function service()
     {
         return $this->belongsTo(Service::class);
+    }
+
+    public function lastLinkedTransactions()
+    {
+        return $this->hasMany(Transaction::class, 'last_sms_id');
+    }
+
+    public function movements()
+    {
+        return $this->hasMany(TransactionMovement::class);
     }
 }

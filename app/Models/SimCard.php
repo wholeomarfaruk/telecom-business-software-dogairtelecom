@@ -37,4 +37,14 @@ class SimCard extends Model
     {
         return $this->activeServices()->count();
     }
+
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    public function transactionAttempts()
+    {
+        return $this->hasMany(TransactionAttempt::class);
+    }
 }

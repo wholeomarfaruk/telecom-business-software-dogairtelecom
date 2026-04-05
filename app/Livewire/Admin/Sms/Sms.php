@@ -6,6 +6,7 @@ use App\Models\Device;
 use App\Models\Service;
 use App\Models\SimCard;
 use App\Models\Sms as SmsModel;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -13,6 +14,7 @@ class Sms extends Component
 {
     use WithPagination;
 
+    #[Url]
     public $search = '';
     public $smsTypeFilter = '';
     public $statusFilter = '';

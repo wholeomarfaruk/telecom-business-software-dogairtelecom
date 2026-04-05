@@ -251,6 +251,56 @@
 
                         <div class="grid grid-cols-2 gap-4">
                             <div>
+                                <label class="block text-sm font-medium text-gray-700">Fee Type</label>
+                                <select wire:model="editFeeType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                                    <option value="">No fee</option>
+                                    <option value="flat">Flat</option>
+                                    <option value="percentage">Percentage</option>
+                                    <option value="manual">Manual</option>
+                                </select>
+                                @error('editFeeType') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Fee Rate</label>
+                                <input type="number" step="0.0001" wire:model="editFeeRate" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                                @error('editFeeRate') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Commission Type</label>
+                                <select wire:model="editCommissionType" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                                    <option value="">No commission</option>
+                                    <option value="flat">Flat</option>
+                                    <option value="percentage">Percentage</option>
+                                    <option value="manual">Manual</option>
+                                </select>
+                                @error('editCommissionType') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Commission Rate</label>
+                                <input type="number" step="0.0001" wire:model="editCommissionRate" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                                @error('editCommissionRate') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700">Commission Receive Mode</label>
+                                <select wire:model="editCommissionReceiveMode" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm">
+                                    <option value="">Not set</option>
+                                    <option value="inline">Inline</option>
+                                    <option value="deferred">Deferred</option>
+                                </select>
+                                @error('editCommissionReceiveMode') <span class="text-red-500 text-xs">{{ $message }}</span> @enderror
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
                                 <label class="block text-sm font-medium text-gray-700">Active</label>
                                 <input type="checkbox" wire:model="editIsActive" class="mt-1">
                             </div>
@@ -258,6 +308,22 @@
                             <div>
                                 <label class="block text-sm font-medium text-gray-700">Hidden</label>
                                 <input type="checkbox" wire:model="editIsHidden" class="mt-1">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700">
+                                    <input type="checkbox" wire:model="editFeeEditable" class="rounded border-gray-300 shadow-sm">
+                                    Fee Editable
+                                </label>
+                            </div>
+
+                            <div>
+                                <label class="inline-flex items-center gap-2 text-sm font-medium text-gray-700">
+                                    <input type="checkbox" wire:model="editAutoApplyCommission" class="rounded border-gray-300 shadow-sm">
+                                    Auto Apply Commission
+                                </label>
                             </div>
                         </div>
 

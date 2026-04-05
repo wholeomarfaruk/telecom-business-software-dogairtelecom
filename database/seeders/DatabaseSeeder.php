@@ -3,9 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Spatie\Permission\Models\Permission;
 
 class DatabaseSeeder extends Seeder
 {
@@ -20,8 +18,8 @@ class DatabaseSeeder extends Seeder
             PanelSeeder::class,
             AssignPermissionSeeder::class,
             CategorySeeder::class,
-            CategoryServiceTypeSeeder::class,
             ServiceTypeSeeder::class,
+            CategoryServiceTypeSeeder::class,
             ServiceSeeder::class,
             CustomerDataSeeder::class,
             SimCardSeeder::class,
@@ -29,14 +27,16 @@ class DatabaseSeeder extends Seeder
             CustomerSeeder::class,
 
         ]);
-        // User::factory()->create([
-        //     'name' => 'superadmin',
-        //     'email' => 'superadmin@gmail.com',
-        //     'password' => bcrypt('password'),
-        // ]);
-        // $user = User::find(1);
-        // $user->assignRole('admin');
-        // $user->panels()->attach(1);
+
+        $user = User::updateOrCreate([
+            'email' => 'superadmin@gmail.com',
+        ], [
+            'name' => 'superadmin',
+            'password' => 'password',
+        ]);
+
+        $user->assignRole('superadmin');
+        $user->panels()->syncWithoutDetaching([1]);
 
     }
 }

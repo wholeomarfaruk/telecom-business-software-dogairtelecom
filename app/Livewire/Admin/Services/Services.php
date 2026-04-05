@@ -30,6 +30,13 @@ class Services extends Component
     public $editCategoryId;
     public $editServiceTypeId;
     public $editUssd;
+    public $editFeeType;
+    public $editFeeRate;
+    public $editFeeEditable = true;
+    public $editCommissionType;
+    public $editCommissionRate;
+    public $editAutoApplyCommission = false;
+    public $editCommissionReceiveMode;
     public $editPin;
     public $editIsActive = true;
     public $editIsHidden = false;
@@ -57,6 +64,13 @@ class Services extends Component
         'editCategoryId' => 'required|exists:categories,id',
         'editServiceTypeId' => 'required|exists:service_types,id',
         'editUssd' => 'nullable|string|max:255',
+        'editFeeType' => 'nullable|string|max:50',
+        'editFeeRate' => 'nullable|numeric|min:0',
+        'editFeeEditable' => 'boolean',
+        'editCommissionType' => 'nullable|string|max:50',
+        'editCommissionRate' => 'nullable|numeric|min:0',
+        'editAutoApplyCommission' => 'boolean',
+        'editCommissionReceiveMode' => 'nullable|string|max:50',
         'editIsActive' => 'boolean',
         'editIsHidden' => 'boolean',
         'editJsonInstruction' => 'nullable|json',
@@ -147,6 +161,13 @@ class Services extends Component
             $this->editCategoryId = $this->editingService->category_id;
             $this->editServiceTypeId = $this->editingService->service_type_id;
             $this->editUssd = $this->editingService->ussd;
+            $this->editFeeType = $this->editingService->fee_type;
+            $this->editFeeRate = $this->editingService->fee_rate;
+            $this->editFeeEditable = (bool) $this->editingService->fee_editable;
+            $this->editCommissionType = $this->editingService->commission_type;
+            $this->editCommissionRate = $this->editingService->commission_rate;
+            $this->editAutoApplyCommission = (bool) $this->editingService->auto_apply_commission;
+            $this->editCommissionReceiveMode = $this->editingService->commission_receive_mode;
             $this->editPin;
             $this->editIsActive = $this->editingService->is_active;
             $this->editIsHidden = $this->editingService->is_hidden;
@@ -167,6 +188,13 @@ class Services extends Component
             'editServiceUid' => 'required|string|max:255|unique:services,service_uid,' . $this->editingService->id,
             'editCategoryId' => 'exists:categories,id',
             'editUssd' => 'nullable|string|max:255',
+            'editFeeType' => 'nullable|string|max:50',
+            'editFeeRate' => 'nullable|numeric|min:0',
+            'editFeeEditable' => 'boolean',
+            'editCommissionType' => 'nullable|string|max:50',
+            'editCommissionRate' => 'nullable|numeric|min:0',
+            'editAutoApplyCommission' => 'boolean',
+            'editCommissionReceiveMode' => 'nullable|string|max:50',
             'editIsActive' => 'boolean',
             'editIsHidden' => 'boolean',
             'editJsonInstruction' => 'nullable|json',
@@ -187,6 +215,13 @@ class Services extends Component
                 'category_id' => empty($this->editCategoryId) ? null : $this->editCategoryId,
                 'service_type_id' => empty($this->editServiceTypeId) ? null : $this->editServiceTypeId,
                 'ussd' => $this->editUssd,
+                'fee_type' => $this->editFeeType ?: null,
+                'fee_rate' => $this->editFeeRate !== '' ? $this->editFeeRate : null,
+                'fee_editable' => (bool) $this->editFeeEditable,
+                'commission_type' => $this->editCommissionType ?: null,
+                'commission_rate' => $this->editCommissionRate !== '' ? $this->editCommissionRate : null,
+                'auto_apply_commission' => (bool) $this->editAutoApplyCommission,
+                'commission_receive_mode' => $this->editCommissionReceiveMode ?: null,
                 'is_active' => $this->editIsActive,
                 'is_hidden' => $this->editIsHidden,
                 'json_instruction' => $this->editJsonInstruction ? json_decode($this->editJsonInstruction, true) : null,
@@ -222,6 +257,13 @@ class Services extends Component
             'editCategoryId',
             'editServiceTypeId',
             'editUssd',
+            'editFeeType',
+            'editFeeRate',
+            'editFeeEditable',
+            'editCommissionType',
+            'editCommissionRate',
+            'editAutoApplyCommission',
+            'editCommissionReceiveMode',
             'editPin',
             'editJsonInstruction',
             'editJsonData',

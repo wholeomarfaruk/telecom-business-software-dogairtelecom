@@ -81,4 +81,34 @@ class User extends Authenticatable
         return $this->getRoleNames()->first();
     }
 
+    public function createdTransactions()
+    {
+        return $this->hasMany(Transaction::class, 'created_by');
+    }
+
+    public function confirmedTransactions()
+    {
+        return $this->hasMany(Transaction::class, 'confirmed_by');
+    }
+
+    public function completedTransactions()
+    {
+        return $this->hasMany(Transaction::class, 'completed_by');
+    }
+
+    public function transactionMovements()
+    {
+        return $this->hasMany(TransactionMovement::class);
+    }
+
+    public function requestedTransactionManualActions()
+    {
+        return $this->hasMany(TransactionManualAction::class, 'requested_by');
+    }
+
+    public function resolvedTransactionManualActions()
+    {
+        return $this->hasMany(TransactionManualAction::class, 'resolved_by');
+    }
+
 }
